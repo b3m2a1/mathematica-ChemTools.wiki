@@ -1,0 +1,932 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 11.1' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     39314,        924]
+NotebookOptionsPosition[     33685,        821]
+NotebookOutlinePosition[     35429,        870]
+CellTagsIndexPosition[     35386,        867]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{"<|", "\[IndentingNewLine]", 
+  RowBox[{"\"\<ExportOptions\>\"", "\[Rule]", "\[IndentingNewLine]", 
+   RowBox[{"{", "\[IndentingNewLine]", 
+    RowBox[{"\"\<ContentExtension\>\"", "\[Rule]", "\"\<.\>\""}], 
+    "\[IndentingNewLine]", "}"}]}], "\[IndentingNewLine]", "|>"}]], "Metadata",\
+
+ CellChangeTimes->{{3.732830406695567*^9, 3.732830432925774*^9}, {
+  3.7328323350873213`*^9, 3.7328323409624166`*^9}, {3.737252361301955*^9, 
+  3.737252376535769*^9}, {3.737252498001544*^9, 3.737252523498064*^9}, {
+  3.737252573922865*^9, 3.7372525751526546`*^9}, {3.7373139225632677`*^9, 
+  3.7373139239475603`*^9}, {3.737314095852454*^9, 
+  3.737314096688155*^9}},ExpressionUUID->"d0551294-f9d8-4e7f-b6f6-\
+50a5e8fd2f3d"],
+
+Cell[CellGroupData[{
+
+Cell["Data Lookup", "Subsection",
+ CellChangeTimes->{{3.7129384344569283`*^9, 3.712938446106298*^9}, 
+   3.712938552014282*^9, {3.714666635359544*^9, 3.714666644635756*^9}, 
+   3.739133850014613*^9, {3.739135523349824*^9, 
+   3.739135524496522*^9}},ExpressionUUID->"7657beaf-7fec-4c09-b14f-\
+2b5b6a517519"],
+
+Cell[TextData[{
+ "The ChemTools data framework provides access to a bunch of different pieces \
+of chemical data. The most general part of the framework is the function ",
+ Cell[BoxData["ChemDataLookup"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "e4111499-102b-47f9-bca7-314ba4bc7bfe"],
+ ", which simply attempts to retrieve the requested data."
+}], "Text",
+ CellChangeTimes->{{3.73913385519831*^9, 
+  3.739133903260438*^9}},ExpressionUUID->"16b78e2d-1258-4331-bc02-\
+976ad9bea1fa"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"<<", "ChemTools`Data`"}], "\n", 
+ RowBox[{"Snippet", "[", 
+  RowBox[{
+   RowBox[{"ChemDataLookup", "[", 
+    RowBox[{"\"\<water\>\"", ",", " ", "\"\<SDFFiles\>\""}], "]"}], ",", " ", 
+   "10"}], "]"}]}], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739133904030196*^9, 3.739133924061922*^9}, {
+  3.7391339748707037`*^9, 3.739133987602971*^9}},
+ CellLabel->
+  "In[821]:=",ExpressionUUID->"1121beed-9e7d-46dc-b65e-6c2fe7e5f63f"],
+
+Cell[BoxData["\<\"962\\n  -OEChem-06261820153D\\n\\n  3  2  0     0  0  0  0  \
+0  0999 V2000\\n    0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  \
+0  0  0\\n    0.2774    0.8929    0.2544 H   0  0  0  0  0  0  0  0  0  0  0  \
+0\\n    0.6068   -0.2383   -0.7169 H   0  0  0  0  0  0  0  0  0  0  0  0\\n  \
+1  2  1  0  0  0  0\\n  1  3  1  0  0  0  0\\nM  END\"\>"], "FormattedOutput",\
+
+ CellChangeTimes->{3.73913398808281*^9},
+ CellLabel->
+  "Out[821]=",ExpressionUUID->"6cfe6a71-34eb-4df3-9e33-cce7bbe0bc05"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Many different pieces of data can be accessed. The full list can be seen in \
+the ",
+ Cell[BoxData["$ChemDataSources"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "2f9d7b91-0466-4ef6-8da0-bd3071796979"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.739134038588545*^9, 
+  3.739134062222476*^9}},ExpressionUUID->"851b9b67-19e1-4108-a151-\
+082cb759a137"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$ChemDataSources", "//", "Keys"}], "//", 
+  RowBox[{
+   RowBox[{"RandomSample", "[", 
+    RowBox[{"#", ",", " ", "15"}], "]"}], "&"}]}]], "MathematicaLanguageCode",\
+
+ CellChangeTimes->{{3.7391340629291897`*^9, 3.739134091971714*^9}},
+ CellLabel->
+  "In[824]:=",ExpressionUUID->"671b6768-d1a5-481a-ad42-d7b83da9f518"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"BondDistances\"\>", ",", "\<\"PubChemComponentIDs\"\>", 
+   ",", "\<\"PubChemParentIDs\"\>", ",", "\<\"CharacterTables\"\>", 
+   ",", "\<\"PubChemNames\"\>", ",", "\<\"Electronegativity\"\>", 
+   ",", "\<\"CustomAtoms\"\>", ",", "\<\"UnitConversions\"\>", 
+   ",", "\<\"MolTable\"\>", ",", "\<\"SpaceGroups\"\>", 
+   ",", "\<\"AtomColors\"\>", ",", "\<\"SDFFiles\"\>", 
+   ",", "\<\"AtomicNumber\"\>", ",", "\<\"Symbol\"\>", 
+   ",", "\<\"2DStructures\"\>"}], "}"}]], "Output",
+ CellChangeTimes->{{3.739134082255186*^9, 3.739134092247245*^9}},
+ CellLabel->
+  "Out[824]=",ExpressionUUID->"1477faf9-8d1d-42b0-9416-aaf52adc29d6"]
+}, Open  ]],
+
+Cell[TextData[{
+ "For instance, while we can look up standard things like an element\
+\[CloseCurlyQuote]s ",
+ Cell[BoxData["\"\<AtomicNumber\>\""], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "8e1e444c-25d1-4fa1-8468-fa93d17fbeed"],
+ ", we can also access things like ",
+ Cell[BoxData["\"\<CharacterTables\>\""], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "61708559-a0bc-4cf0-a7f1-8ad6585c7c9a"],
+ ":"
+}], "Text",
+ CellChangeTimes->{{3.73913409850729*^9, 3.739134132530588*^9}, 
+   3.739134367521274*^9},ExpressionUUID->"7a7f90f0-0215-487d-8107-\
+7fb73069fd3b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemDataLookup", "[", 
+  RowBox[{"\"\<D3d\>\"", ",", " ", "\"\<CharacterTables\>\""}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739134442567976*^9, 3.739134458217247*^9}, {
+  3.7391345068100233`*^9, 3.739134509559815*^9}},
+ CellLabel->
+  "In[855]:=",ExpressionUUID->"7c69eea6-0d24-4f46-a3e9-ee6b2adf3bb1"],
+
+Cell[BoxData[
+ TemplateBox[{RowBox[{"\[LeftAssociation]", 
+     RowBox[{
+       RowBox[{"\"PointGroup\"", "\[Rule]", 
+         RowBox[{"\[LeftAssociation]", 
+           RowBox[{
+             RowBox[{"\"ID\"", "\[Rule]", "\"D3d\""}], ",", 
+             RowBox[{"\"Type\"", "\[Rule]", "\"D\""}], ",", 
+             RowBox[{"\"Order\"", "\[Rule]", "3"}], ",", 
+             RowBox[{"\"Modifier\"", "\[Rule]", "\"d\""}], ",", 
+             RowBox[{"\"Formatted\"", "\[Rule]", 
+               SubscriptBox["\"D\"", 
+                TemplateBox[{"3", "\"d\""}, "RowDefault"]]}]}], 
+           "\[RightAssociation]"}]}], ",", 
+       RowBox[{"\"SymmetryClasses\"", "\[Rule]", 
+         RowBox[{"{", 
+           RowBox[{
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"E\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"E\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{"\"E\"", "\"\""}, "RowDefault"]}]}], 
+               "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"C\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"2C3\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "3"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "2"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    RowBox[{"2", " ", 
+                    SubscriptBox["\"C\"", "3"]}], "\"\""}, "RowDefault"]}]}], 
+               "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"C\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"3C2\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "2"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "3"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    RowBox[{"3", " ", 
+                    SubscriptBox["\"C\"", "2"]}], "\"\""}, "RowDefault"]}]}], 
+               "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"i\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"i\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{"\"i\"", "\"\""}, "RowDefault"]}]}], 
+               "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"S\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"2S6\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "6"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "2"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    RowBox[{"2", " ", 
+                    SubscriptBox["\"S\"", "6"]}], "\"\""}, "RowDefault"]}]}], 
+               "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"Type\"", "\[Rule]", "\"\[Sigma]\""}], ",", 
+                 RowBox[{"\"ID\"", "\[Rule]", "\"3\[Sigma]d\""}], ",", 
+                 RowBox[{"\"Order\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Degree\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Count\"", "\[Rule]", "3"}], ",", 
+                 RowBox[{"\"Orientation\"", "\[Rule]", "\"d\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    RowBox[{"3", " ", 
+                    SubscriptBox["\"\[Sigma]\"", "\"d\""]}], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}]}], "}"}]}], 
+       ",", 
+       RowBox[{"\"IrreducibleRepresentations\"", "\[Rule]", 
+         RowBox[{"{", 
+           RowBox[{
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"A1g\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"A\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"g\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"A\"", 
+                    TemplateBox[{"1", "\"g\""}, "RowDefault"]], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"A2g\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"A\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "2"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"g\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"A\"", 
+                    TemplateBox[{"2", "\"g\""}, "RowDefault"]], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"Eg\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"E\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "0"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"g\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"E\"", "\"g\""], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"A1u\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"A\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "1"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"u\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"A\"", 
+                    TemplateBox[{"1", "\"u\""}, "RowDefault"]], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"A2u\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"A\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "2"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"u\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"A\"", 
+                    TemplateBox[{"2", "\"u\""}, "RowDefault"]], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}], ",", 
+             RowBox[{"\[LeftAssociation]", 
+               RowBox[{
+                 RowBox[{"\"ID\"", "\[Rule]", "\"Eu\""}], ",", 
+                 RowBox[{"\"Type\"", "\[Rule]", "\"E\""}], ",", 
+                 RowBox[{"\"Index\"", "\[Rule]", "0"}], ",", 
+                 RowBox[{"\"Parity\"", "\[Rule]", "\"u\""}], ",", 
+                 RowBox[{"\"Modifier\"", "\[Rule]", "\"\""}], ",", 
+                 RowBox[{"\"Formatted\"", "\[Rule]", 
+                   TemplateBox[{
+                    SubscriptBox["\"E\"", "\"u\""], "\"\""}, 
+                    "RowDefault"]}]}], "\[RightAssociation]"}]}], "}"}]}], 
+       ",", 
+       RowBox[{"\"CharacterTable\"", "\[Rule]", 
+         RowBox[{"{", 
+           RowBox[{
+             RowBox[{"{", 
+               
+               RowBox[{
+                "1", ",", "1", ",", "1", ",", "1", ",", "1", ",", "1"}], 
+               "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"1", ",", "1", ",", 
+                 RowBox[{"-", "1"}], ",", "1", ",", "1", ",", 
+                 RowBox[{"-", "1"}]}], "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"2", ",", 
+                 RowBox[{"-", "1"}], ",", "0", ",", "2", ",", 
+                 RowBox[{"-", "1"}], ",", "0"}], "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"1", ",", "1", ",", "1", ",", 
+                 RowBox[{"-", "1"}], ",", 
+                 RowBox[{"-", "1"}], ",", 
+                 RowBox[{"-", "1"}]}], "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"1", ",", "1", ",", 
+                 RowBox[{"-", "1"}], ",", 
+                 RowBox[{"-", "1"}], ",", 
+                 RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"2", ",", 
+                 RowBox[{"-", "1"}], ",", "0", ",", 
+                 RowBox[{"-", "2"}], ",", "1", ",", "0"}], "}"}]}], "}"}]}], 
+       ",", 
+       RowBox[{"\"LinearFunctions\"", "\[Rule]", 
+         RowBox[{"{", 
+           RowBox[{
+             RowBox[{"{", "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"\[FormalCapitalR]", "[", "\[FormalZ]", "]"}], "}"}], 
+             ",", 
+             RowBox[{"{", 
+               RowBox[{"{", 
+                 RowBox[{
+                   RowBox[{"\[FormalCapitalR]", "[", "\[FormalX]", "]"}], ",", 
+                   RowBox[{"\[FormalCapitalR]", "[", "\[FormalY]", "]"}]}], 
+                 "}"}], "}"}], ",", 
+             RowBox[{"{", "}"}], ",", 
+             RowBox[{"{", "\[FormalZ]", "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{"{", 
+                 RowBox[{"\[FormalX]", ",", "\[FormalY]"}], "}"}], "}"}]}], 
+           "}"}]}], ",", 
+       RowBox[{"\"NonLinearFunctions\"", "\[Rule]", 
+         RowBox[{"{", 
+           RowBox[{
+             RowBox[{"{", 
+               RowBox[{
+                 RowBox[{
+                   SuperscriptBox["\[FormalX]", "2"], "+", 
+                   SuperscriptBox["\[FormalY]", "2"]}], ",", 
+                 SuperscriptBox["\[FormalZ]", "2"]}], "}"}], ",", 
+             RowBox[{"{", "}"}], ",", 
+             RowBox[{"{", 
+               RowBox[{
+                 RowBox[{"{", 
+                   RowBox[{
+                    RowBox[{
+                    SuperscriptBox["\[FormalX]", "2"], "-", 
+                    SuperscriptBox["\[FormalY]", "2"]}], ",", 
+                    RowBox[{"\[FormalX]", " ", "\[FormalY]"}]}], "}"}], ",", 
+                 RowBox[{"\[FormalX]", " ", "\[FormalZ]"}], ",", 
+                 RowBox[{"\[FormalY]", " ", "\[FormalZ]"}]}], "}"}], ",", 
+             RowBox[{"{", "}"}], ",", 
+             RowBox[{"{", "}"}], ",", 
+             RowBox[{"{", "}"}]}], "}"}]}]}], "\[RightAssociation]"}],TagBox[
+    GridBox[{{
+       SubscriptBox["\"D\"", 
+        TemplateBox[{"3", "\"d\""}, "RowDefault"]], 
+       TemplateBox[{"\"E\"", "\"\""}, "RowDefault"], 
+       TemplateBox[{
+         RowBox[{"2", " ", 
+           SubscriptBox["\"C\"", "3"]}], "\"\""}, "RowDefault"], 
+       TemplateBox[{
+         RowBox[{"3", " ", 
+           SubscriptBox["\"C\"", "2"]}], "\"\""}, "RowDefault"], 
+       TemplateBox[{"\"i\"", "\"\""}, "RowDefault"], 
+       TemplateBox[{
+         RowBox[{"2", " ", 
+           SubscriptBox["\"S\"", "6"]}], "\"\""}, "RowDefault"], 
+       TemplateBox[{
+         RowBox[{"3", " ", 
+           SubscriptBox["\"\[Sigma]\"", "\"d\""]}], "\"\""}, "RowDefault"]}, {
+      
+       TemplateBox[{
+         SubscriptBox["\"A\"", 
+          TemplateBox[{"1", "\"g\""}, "RowDefault"]], "\"\""}, "RowDefault"], 
+       "1", "1", "1", "1", "1", "1"}, {
+       TemplateBox[{
+         SubscriptBox["\"A\"", 
+          TemplateBox[{"2", "\"g\""}, "RowDefault"]], "\"\""}, "RowDefault"], 
+       "1", "1", 
+       RowBox[{"-", "1"}], "1", "1", 
+       RowBox[{"-", "1"}]}, {
+       TemplateBox[{
+         SubscriptBox["\"E\"", "\"g\""], "\"\""}, "RowDefault"], "2", 
+       RowBox[{"-", "1"}], "0", "2", 
+       RowBox[{"-", "1"}], "0"}, {
+       TemplateBox[{
+         SubscriptBox["\"A\"", 
+          TemplateBox[{"1", "\"u\""}, "RowDefault"]], "\"\""}, "RowDefault"], 
+       "1", "1", "1", 
+       RowBox[{"-", "1"}], 
+       RowBox[{"-", "1"}], 
+       RowBox[{"-", "1"}]}, {
+       TemplateBox[{
+         SubscriptBox["\"A\"", 
+          TemplateBox[{"2", "\"u\""}, "RowDefault"]], "\"\""}, "RowDefault"], 
+       "1", "1", 
+       RowBox[{"-", "1"}], 
+       RowBox[{"-", "1"}], 
+       RowBox[{"-", "1"}], "1"}, {
+       TemplateBox[{
+         SubscriptBox["\"E\"", "\"u\""], "\"\""}, "RowDefault"], "2", 
+       RowBox[{"-", "1"}], "0", 
+       RowBox[{"-", "2"}], "1", "0"}}, 
+     GridBoxAlignment -> {"Columns" -> {{Right}}}, AutoDelete -> False, 
+     GridBoxDividers -> {
+      "ColumnsIndexed" -> {2 -> GrayLevel[0]}, 
+       "RowsIndexed" -> {2 -> GrayLevel[0]}}, 
+     GridBoxItemSize -> {
+      "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Grid"]},
+  "CharacterTable",
+  DisplayFunction:>(StyleBox[
+    RowBox[{"CharacterTable", "[", 
+      PanelBox[#2, 
+       Appearance -> {
+        "Default" -> 
+         FrontEnd`FileName[{"Typeset", "SummaryBox"}, "Panel.9.png"]}], "]"}],
+     ShowStringCharacters -> False]& ),
+  Editable->False,
+  InterpretationFunction:>(RowBox[{"CharacterTable", "[", #, "]"}]& ),
+  Selectable->False]], "Output",
+ CellChangeTimes->{{3.7391344995311203`*^9, 3.739134509788848*^9}},
+ CellLabel->
+  "Out[855]=",ExpressionUUID->"a5f14f61-96ba-45a0-853a-f35b6900c676"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Or bond-distances (in \[CapitalARing]) as averaged from the ",
+ ButtonBox["Pitt Quantum Repository",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://datarepository.wolframcloud.com/resources/\
+PittQuantumRepository"], None},
+  ButtonNote->
+   "https://datarepository.wolframcloud.com/resources/PittQuantumRepository"],\
+
+ ":"
+}], "Text",
+ CellChangeTimes->{{3.7391345179968843`*^9, 3.73913453993742*^9}, {
+  3.739134586157345*^9, 
+  3.739134634234561*^9}},ExpressionUUID->"6f3d3572-561b-4497-9ab6-\
+c4789a0aa12b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemDataLookup", "[", 
+  RowBox[{"\"\<CCl\>\"", ",", " ", "\"\<BondDistances\>\""}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7391346053800507`*^9, 
+  3.739134649975782*^9}},ExpressionUUID->"aa295c5d-73cf-489d-adf0-\
+98dbb4e5b3e3"],
+
+Cell[BoxData["1.773`"], "Output",
+ CellChangeTimes->{3.7391346222513323`*^9},
+ CellLabel->
+  "Out[856]=",ExpressionUUID->"56889255-8f47-42ea-b530-70253b95c9a2"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Lookups vectorize by default for efficiency reasons, so multi-argument \
+lookups may be done with the wrapper ",
+ Cell[BoxData["Query"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "9aabc1db-c304-4a86-a9c0-446731e2b98f"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.739134654025997*^9, 
+  3.739134689241444*^9}},ExpressionUUID->"8795f164-ebff-487a-9e86-\
+b117d59da2a1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemDataLookup", "[", "\n", "\t", 
+  RowBox[{
+   RowBox[{"{", "\n", "\t\t", 
+    RowBox[{
+     RowBox[{"Query", "[", 
+      RowBox[{"\"\<C\>\"", ",", " ", "\"\<C\>\"", ",", " ", "1"}], "]"}], ",",
+      " ", 
+     RowBox[{"Query", "[", 
+      RowBox[{"\"\<C\>\"", ",", " ", "\"\<C\>\"", ",", " ", "2"}], "]"}], ",",
+      " ", "\n", "\t\t", 
+     RowBox[{"Query", "[", 
+      RowBox[{"\"\<C\>\"", ",", " ", "\"\<C\>\"", ",", " ", "3"}], "]"}], ",",
+      " ", 
+     RowBox[{"Query", "[", 
+      RowBox[{
+      "\"\<C\>\"", ",", " ", "\"\<C\>\"", ",", " ", "\"\<Aromatic\>\""}], 
+      "]"}]}], "\n", "\t\t", "}"}], ",", " ", "\n", "\t", 
+   "\"\<BondDistances\>\""}], "\n", "\t", "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739134696790855*^9, 
+  3.739134739271847*^9}},ExpressionUUID->"752b7128-f6d1-4c1d-a15d-\
+5661936f972c"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1.508`", ",", "1.492`", ",", "1.459`", ",", "1.486`"}], 
+  "}"}]], "Output",
+ CellChangeTimes->{{3.739134713800742*^9, 3.73913472800982*^9}},
+ CellLabel->
+  "Out[858]=",ExpressionUUID->"4c401104-e0d6-4020-89f2-6d1f4749881e"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Where efficient, results cache by default for speed, but we can clear the \
+cache with ",
+ Cell[BoxData["ChemDataCacheClear"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "0a183565-13f4-4ffa-8e49-08a200805953"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.739134769303605*^9, 3.7391348140865192`*^9}, {
+  3.7391348541966047`*^9, 
+  3.739134854454401*^9}},ExpressionUUID->"2ae57f29-72bf-4213-8ab6-\
+f96014cf6311"],
+
+Cell[TextData[{
+ "Each data source used by ",
+ Cell[BoxData["ChemDataLookup"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "be674654-0d04-4725-9940-3479e435cc59"],
+ " is a ",
+ Cell[BoxData["ChemData"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "5fb548e2-3467-41fd-a425-7e1412a39f2e"],
+ " object:"
+}], "Text",
+ CellChangeTimes->{{3.739134863044539*^9, 
+  3.739134889461356*^9}},ExpressionUUID->"6817a94d-9d1d-4a3b-8b35-\
+052d211b7719"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"RandomChoice", "@", "$ChemDataSources"}]], "MathematicaLanguageCode",\
+
+ CellChangeTimes->{{3.739134890981744*^9, 3.739134908508011*^9}, {
+   3.739134947267221*^9, 3.7391349496112556`*^9}, 3.739135182105054*^9},
+ CellLabel->
+  "In[905]:=",ExpressionUUID->"d70a4308-66f4-43e2-840c-53ec94eaa1fa"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   TagBox["ChemData",
+    "SummaryHead"], "[", 
+   DynamicModuleBox[{Typeset`open$$ = False, Typeset`embedState$$ = "Ready"}, 
+    
+    TemplateBox[{PaneSelectorBox[{False -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "FEBitmaps", "SquarePlusIconMedium"]], 
+              ButtonFunction :> (Typeset`open$$ = True), Appearance -> None, 
+              Evaluator -> Automatic, Method -> "Preemptive"], 
+             Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 3.5 CurrentValue["FontCapHeight"]/
+                AbsoluteCurrentValue[Magnification]}]], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"SpaceGroups\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Properties: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Unknown\"", "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Rows" -> {{Top}}}, AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}], True -> GridBox[{{
+            PaneBox[
+             ButtonBox[
+              DynamicBox[
+               FEPrivate`FrontEndResource[
+               "FEBitmaps", "SquareMinusIconMedium"]], 
+              ButtonFunction :> (Typeset`open$$ = False), Appearance -> None, 
+              Evaluator -> Automatic, Method -> "Preemptive"], 
+             Alignment -> {Center, Center}, ImageSize -> 
+             Dynamic[{
+               Automatic, 3.5 CurrentValue["FontCapHeight"]/
+                AbsoluteCurrentValue[Magnification]}]], 
+            GridBox[{{
+               RowBox[{
+                 TagBox["\"Name: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"SpaceGroups\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Properties: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox["\"Unknown\"", "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"Function: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                  "ChemTools`Data`Private`CDSSpaceGroup", Short[#, 1]& ], 
+                  "SummaryItem"]}]}, {
+               RowBox[{
+                 TagBox["\"FallBack: \"", "SummaryItemAnnotation"], 
+                 "\[InvisibleSpace]", 
+                 TagBox[
+                  TagBox[
+                   RowBox[{
+                    RowBox[{"Missing", "[", 
+                    RowBox[{"\"NoSpaceGroup\"", ",", "#1"}], "]"}], "&"}], 
+                   Short[#, 1]& ], "SummaryItem"]}]}}, 
+             GridBoxAlignment -> {
+              "Columns" -> {{Left}}, "Rows" -> {{Automatic}}}, AutoDelete -> 
+             False, GridBoxItemSize -> {
+              "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+             GridBoxSpacings -> {"Columns" -> {{2}}, "Rows" -> {{Automatic}}},
+              BaseStyle -> {
+              ShowStringCharacters -> False, NumberMarks -> False, 
+               PrintPrecision -> 3, ShowSyntaxStyles -> False}]}}, 
+          GridBoxAlignment -> {"Rows" -> {{Top}}}, AutoDelete -> False, 
+          GridBoxItemSize -> {
+           "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}, 
+          BaselinePosition -> {1, 1}]}, 
+       Dynamic[Typeset`open$$], ImageSize -> Automatic]},
+     "SummaryPanel"],
+    DynamicModuleValues:>{}], "]"}],
+  ChemTools`Data`ChemData[
+  "SpaceGroups", ChemTools`Data`Private`CDSSpaceGroup, Missing[
+   "NoSpaceGroup", #]& ],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellChangeTimes->{{3.739134953715238*^9, 3.739134954203023*^9}, {
+  3.739135184829918*^9, 3.7391351975323963`*^9}},
+ CellLabel->
+  "Out[905]=",ExpressionUUID->"2f54f772-8108-4c54-9777-a694bfd4776b"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Built-in sources (i.e. those in ",
+ Cell[BoxData["$ChemDataSources"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "ec13e0ac-478e-4dbd-b7dd-bc0047c33996"],
+ ") can be edited in a mutable way:"
+}], "Text",
+ CellChangeTimes->{{3.739134935379549*^9, 3.739134991267274*^9}, {
+  3.7391350253854017`*^9, 
+  3.739135063784812*^9}},ExpressionUUID->"7e3379bb-4688-4c77-8b92-\
+e5e4cccd6a61"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"ChemData", "[", "\"\<NISTMass\>\"", "]"}], "[", "\"\<Fake\>\"", 
+   "]"}], "=", "1000"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739135083022531*^9, 3.739135122450001*^9}, {
+  3.7391351649386044`*^9, 3.739135171592696*^9}},
+ CellLabel->
+  "In[911]:=",ExpressionUUID->"b9b0d423-1f03-47c6-94f9-1278cd660daf"],
+
+Cell[TextData[{
+ "This will then propagate through to ",
+ Cell[BoxData["ChemDataLookup"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "d4b4f801-e1bb-47b3-844a-6d4898b908ee"],
+ ":"
+}], "Text",
+ CellChangeTimes->{{3.739135130641087*^9, 
+  3.739135144191523*^9}},ExpressionUUID->"139e2c21-b7bf-4de6-b5f9-\
+0f94e5ed2777"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemDataLookup", "[", 
+  RowBox[{"\"\<Fake\>\"", ",", " ", "\"\<NISTMass\>\""}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739135127729444*^9, 3.7391351505225477`*^9}},
+ CellLabel->
+  "In[912]:=",ExpressionUUID->"e288ff3f-cb87-41e5-9d4c-fa1730bcbc0a"],
+
+Cell[BoxData["1000"], "Output",
+ CellChangeTimes->{{3.739135150923291*^9, 3.739135175529192*^9}, {
+  3.739135414679935*^9, 3.7391354176904078`*^9}},
+ CellLabel->
+  "Out[912]=",ExpressionUUID->"0d9b1d22-e0c8-40c6-9ffe-e61cb18f0080"]
+}, Open  ]],
+
+Cell["This can be reset in a similar way:", "Text",
+ CellChangeTimes->{{3.739135207725087*^9, 3.739135210350327*^9}, {
+  3.739135428945558*^9, 
+  3.7391354352108297`*^9}},ExpressionUUID->"61b969c4-9335-4f0a-a571-\
+4102dc635892"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"ChemData", "[", "\"\<NISTMass\>\"", "]"}], "[", "\"\<Fake\>\"", 
+   "]"}], "=."}], "\n", 
+ RowBox[{"ChemDataLookup", "[", 
+  RowBox[{"\"\<Fake\>\"", ",", " ", "\"\<NISTMass\>\""}], 
+  "]"}]}], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7391352127130213`*^9, 3.739135222754635*^9}},
+ CellLabel->
+  "In[913]:=",ExpressionUUID->"c19fbbcb-0bb2-44c5-abcb-72ce26245b87"],
+
+Cell[BoxData[
+ RowBox[{"Missing", "[", 
+  RowBox[{"\<\"NoNISTMass\"\>", ",", "\<\"Fake\"\>"}], "]"}]], "Output",
+ CellChangeTimes->{
+  3.739135224123253*^9, {3.739135354619134*^9, 3.739135356296241*^9}, {
+   3.739135411272778*^9, 3.739135418709792*^9}},
+ CellLabel->
+  "Out[913]=",ExpressionUUID->"39d53578-9987-40bc-9fa3-eaf0436d0817"]
+}, Open  ]],
+
+Cell["\<\
+Many parts of the ChemTools package make use of this data, so much of the \
+package behavior can be tuned by changing the data extracted from these \
+sources.\
+\>", "Text",
+ CellChangeTimes->{{3.739135449586356*^9, 
+  3.739135499625039*^9}},ExpressionUUID->"eb754c4a-d537-49af-8151-\
+fab195e597fb"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["PubChem and ChemSpider", "Subsection",
+ CellChangeTimes->{{3.739135529327758*^9, 
+  3.739135534456582*^9}},ExpressionUUID->"9ad8d7c7-91b2-4a96-aaeb-\
+0e8f0b01bcaa"],
+
+Cell["\<\
+Wrappers for PubChem and ChemSpider functionality are embedded in the data \
+framework, and can be loaded via:\
+\>", "Text",
+ CellChangeTimes->{{3.739135535631466*^9, 
+  3.739135561279928*^9}},ExpressionUUID->"801eba72-d715-446f-a47f-\
+bde563d5b240"],
+
+Cell[BoxData[
+ RowBox[{"<<", "ChemTools`Data`PubChem"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739135562121893*^9, 
+  3.73913557180009*^9}},ExpressionUUID->"3f1b5ed9-dfab-4307-b1aa-\
+7c4de1212c92"],
+
+Cell["and", "Text",
+ CellChangeTimes->{{3.7391355734956713`*^9, 
+  3.739135574167976*^9}},ExpressionUUID->"86cebc03-fcb2-4825-9a0a-\
+780cba0e7a1c"],
+
+Cell[BoxData[
+ RowBox[{"<<", "ChemTools`Data`ChemSpider"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.739135562121893*^9, 
+  3.7391355793599777`*^9}},ExpressionUUID->"257425ea-0574-4a00-91ea-\
+e08c76308a07"],
+
+Cell["respectively.", "Text",
+ CellChangeTimes->{{3.739135580323554*^9, 
+  3.739135584446434*^9}},ExpressionUUID->"e6b05804-17fc-4c83-9a69-\
+b38c2f7cbe4c"],
+
+Cell["\<\
+Most of the interesting behavior has already been merged into the data \
+sources.\
+\>", "Text",
+ CellChangeTimes->{{3.7391355860945673`*^9, 
+  3.7391355984986134`*^9}},ExpressionUUID->"2d91bb6a-d592-4da0-b4ac-\
+f1d2d560425e"]
+}, Open  ]]
+},
+WindowSize->{808, 755},
+WindowMargins->{{296, Automatic}, {7, Automatic}},
+FrontEndVersion->"11.3 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 5, \
+2018)",
+StyleDefinitions->Notebook[{
+   Cell[
+    StyleData[
+    StyleDefinitions -> 
+     FrontEnd`FileName[{"BTools"}, "MarkdownNotebook.nb", CharacterEncoding -> 
+       "UTF-8"]]], 
+   Cell[
+    BoxData[
+     RowBox[{"SSNew", "[", 
+       RowBox[{"\"HiddenSection\"", ",", "\"Section\""}], "]"}]], "Input", 
+    CellChangeTimes -> {{3.712937945363078*^9, 3.712937960253202*^9}}], 
+   Cell[
+    CellGroupData[{
+      Cell[
+       StyleData["HiddenSection", StyleDefinitions -> StyleData["Section"]], 
+       CellBracketOptions -> {"Color" -> GrayLevel[0.5]}, FontColor -> 
+       GrayLevel[0.5]], 
+      Cell[
+       BoxData[
+        RowBox[{"SSEdit", "[", 
+          RowBox[{"\"HiddenSection\"", ",", 
+            RowBox[{"{", "\[IndentingNewLine]", 
+              RowBox[{
+                RowBox[{"FontColor", "\[Rule]", "Gray"}], ",", 
+                "\[IndentingNewLine]", 
+                RowBox[{"CellBracketOptions", "\[Rule]", 
+                  RowBox[{"{", "\[IndentingNewLine]", 
+                    RowBox[{"\"Color\"", "\[Rule]", "Gray"}], 
+                    "\[IndentingNewLine]", "}"}]}]}], "\[IndentingNewLine]", 
+              "}"}]}], "]"}]], "Input", 
+       CellChangeTimes -> {{3.71293797195337*^9, 3.712938000386712*^9}}]}, 
+     Open]]}, Visible -> False, FrontEndVersion -> 
+  "11.3 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 5, 2018)", 
+  StyleDefinitions -> "PrivateStylesheetFormatting.nb"]
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 735, 13, 154, "Metadata",ExpressionUUID->"d0551294-f9d8-4e7f-b6f6-50a5e8fd2f3d"],
+Cell[CellGroupData[{
+Cell[1318, 37, 306, 5, 41, "Subsection",ExpressionUUID->"7657beaf-7fec-4c09-b14f-2b5b6a517519"],
+Cell[1627, 44, 504, 10, 81, "Text",ExpressionUUID->"16b78e2d-1258-4331-bc02-976ad9bea1fa"],
+Cell[CellGroupData[{
+Cell[2156, 58, 455, 10, 56, "MathematicaLanguageCode",ExpressionUUID->"1121beed-9e7d-46dc-b65e-6c2fe7e5f63f"],
+Cell[2614, 70, 524, 8, 224, "FormattedOutput",ExpressionUUID->"6cfe6a71-34eb-4df3-9e33-cce7bbe0bc05"]
+}, Open  ]],
+Cell[3153, 81, 384, 10, 35, "Text",ExpressionUUID->"851b9b67-19e1-4108-a151-082cb759a137"],
+Cell[CellGroupData[{
+Cell[3562, 95, 352, 9, 36, "MathematicaLanguageCode",ExpressionUUID->"671b6768-d1a5-481a-ad42-d7b83da9f518"],
+Cell[3917, 106, 670, 12, 77, "Output",ExpressionUUID->"1477faf9-8d1d-42b0-9416-aaf52adc29d6"]
+}, Open  ]],
+Cell[4602, 121, 600, 14, 58, "Text",ExpressionUUID->"7a7f90f0-0215-487d-8107-7fb73069fd3b"],
+Cell[CellGroupData[{
+Cell[5227, 139, 348, 7, 36, "MathematicaLanguageCode",ExpressionUUID->"7c69eea6-0d24-4f46-a3e9-ee6b2adf3bb1"],
+Cell[5578, 148, 15092, 314, 132, "Output",ExpressionUUID->"a5f14f61-96ba-45a0-853a-f35b6900c676"]
+}, Open  ]],
+Cell[20685, 465, 542, 15, 35, "Text",ExpressionUUID->"6f3d3572-561b-4497-9ab6-c4789a0aa12b"],
+Cell[CellGroupData[{
+Cell[21252, 484, 274, 6, 36, "MathematicaLanguageCode",ExpressionUUID->"aa295c5d-73cf-489d-adf0-98dbb4e5b3e3"],
+Cell[21529, 492, 160, 3, 34, "Output",ExpressionUUID->"56889255-8f47-42ea-b530-70253b95c9a2"]
+}, Open  ]],
+Cell[21704, 498, 401, 10, 58, "Text",ExpressionUUID->"8795f164-ebff-487a-9e86-b117d59da2a1"],
+Cell[CellGroupData[{
+Cell[22130, 512, 864, 21, 151, "MathematicaLanguageCode",ExpressionUUID->"752b7128-f6d1-4c1d-a15d-5661936f972c"],
+Cell[22997, 535, 264, 6, 34, "Output",ExpressionUUID->"4c401104-e0d6-4020-89f2-6d1f4749881e"]
+}, Open  ]],
+Cell[23276, 544, 444, 11, 35, "Text",ExpressionUUID->"2ae57f29-72bf-4213-8ab6-f96014cf6311"],
+Cell[23723, 557, 474, 13, 35, "Text",ExpressionUUID->"6817a94d-9d1d-4a3b-8b35-052d211b7719"],
+Cell[CellGroupData[{
+Cell[24222, 574, 318, 6, 36, "MathematicaLanguageCode",ExpressionUUID->"d70a4308-66f4-43e2-840c-53ec94eaa1fa"],
+Cell[24543, 582, 4642, 100, 62, "Output",ExpressionUUID->"2f54f772-8108-4c54-9777-a694bfd4776b"]
+}, Open  ]],
+Cell[29200, 685, 417, 10, 35, "Text",ExpressionUUID->"7e3379bb-4688-4c77-8b92-e5e4cccd6a61"],
+Cell[29620, 697, 364, 8, 36, "MathematicaLanguageCode",ExpressionUUID->"b9b0d423-1f03-47c6-94f9-1278cd660daf"],
+Cell[29987, 707, 336, 9, 35, "Text",ExpressionUUID->"139e2c21-b7bf-4de6-b5f9-0f94e5ed2777"],
+Cell[CellGroupData[{
+Cell[30348, 720, 293, 6, 36, "MathematicaLanguageCode",ExpressionUUID->"e288ff3f-cb87-41e5-9d4c-fa1730bcbc0a"],
+Cell[30644, 728, 231, 4, 34, "Output",ExpressionUUID->"0d9b1d22-e0c8-40c6-9ffe-e61cb18f0080"]
+}, Open  ]],
+Cell[30890, 735, 228, 4, 35, "Text",ExpressionUUID->"61b969c4-9335-4f0a-a571-4102dc635892"],
+Cell[CellGroupData[{
+Cell[31143, 743, 418, 10, 56, "MathematicaLanguageCode",ExpressionUUID->"c19fbbcb-0bb2-44c5-abcb-72ce26245b87"],
+Cell[31564, 755, 336, 7, 34, "Output",ExpressionUUID->"39d53578-9987-40bc-9fa3-eaf0436d0817"]
+}, Open  ]],
+Cell[31915, 765, 308, 7, 58, "Text",ExpressionUUID->"eb754c4a-d537-49af-8151-fab195e597fb"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32260, 777, 170, 3, 41, "Subsection",ExpressionUUID->"9ad8d7c7-91b2-4a96-aaeb-0e8f0b01bcaa"],
+Cell[32433, 782, 260, 6, 58, "Text",ExpressionUUID->"801eba72-d715-446f-a47f-bde563d5b240"],
+Cell[32696, 790, 209, 4, 36, "MathematicaLanguageCode",ExpressionUUID->"3f1b5ed9-dfab-4307-b1aa-7c4de1212c92"],
+Cell[32908, 796, 147, 3, 35, "Text",ExpressionUUID->"86cebc03-fcb2-4825-9a0a-780cba0e7a1c"],
+Cell[33058, 801, 215, 4, 36, "MathematicaLanguageCode",ExpressionUUID->"257425ea-0574-4a00-91ea-e08c76308a07"],
+Cell[33276, 807, 155, 3, 35, "Text",ExpressionUUID->"e6b05804-17fc-4c83-9a69-b38c2f7cbe4c"],
+Cell[33434, 812, 235, 6, 35, "Text",ExpressionUUID->"2d91bb6a-d592-4da0-b4ac-f1d2d560425e"]
+}, Open  ]]
+}
+]
+*)
+
