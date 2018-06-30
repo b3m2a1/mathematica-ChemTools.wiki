@@ -22,6 +22,10 @@ Psi4Build[]
     
     "Built to ~/Library/Mathematica/ApplicationData/ChemTools/Extensions/psi4/bin. Took 0 min."
 
+If the system has to build and compile Psi4 you'll see a little window that tracks your progress:
+
+![extensions-8074168915089645092](./img/extensions-8074168915089645092.png)
+
 There's a little wrapper for the Psi4 binary that actually calls Psi4
 
 ```mathematica
@@ -40,7 +44,7 @@ Psi4@$Psi4Dir
 
     (*Out:*)
     
-![extensions-2077680660811757110](./img/extensions-2077680660811757110.png)
+![extensions-5674023033375460179](./img/extensions-5674023033375460179.png)
 
 and you can supply any directory that provides access to  ```bin/psi4```  if you want to use a different Psi4 installation.
 
@@ -205,6 +209,10 @@ OBBuild[]
     
     "Built to ~/Library/Mathematica/ApplicationData/ChemTools/Extensions/openbabel. Took 0.0000237 min."
 
+As with psi4, when you build OpenBabel you'll see a little terminal window that tracks your progress:
+
+![extensions-1041802019547540920](./img/extensions-1041802019547540920.png)
+
 As with the  ```Psi4```  object there's a custom  ```OpenBabel```  object
 
 ```mathematica
@@ -213,7 +221,7 @@ $OpenBabel
 
     (*Out:*)
     
-![extensions-8445483809150331953](./img/extensions-8445483809150331953.png)
+![extensions-5921833897785079946](./img/extensions-5921833897785079946.png)
 
 You can pass a custom one of these to the basic function  ```OBRun```  function to use a different  ```OpenBabel```  installation.
 
@@ -335,7 +343,7 @@ Processes[][[1]]
 
     (*Out:*)
     
-![extensions-597687211062260083](./img/extensions-597687211062260083.png)
+![extensions-927674737499527246](./img/extensions-927674737499527246.png)
 
 The session will keep track of any definitions we have made, e.g.:
 
