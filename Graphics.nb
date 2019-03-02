@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       158,          7]
-NotebookDataLength[      2996,         82]
-NotebookOptionsPosition[      1297,         35]
-NotebookOutlinePosition[      3041,         84]
-CellTagsIndexPosition[      2998,         81]
+NotebookDataLength[     26290,        612]
+NotebookOptionsPosition[     21838,        525]
+NotebookOutlinePosition[     23607,        575]
+CellTagsIndexPosition[     23564,        572]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -31,10 +31,501 @@ Cell[BoxData[
   3.737252573922865*^9, 3.7372525751526546`*^9}, {3.7373139225632677`*^9, 
   3.7373139239475603`*^9}, {3.737314095852454*^9, 
   3.737314096688155*^9}},ExpressionUUID->"bc92d9f2-b26b-47e4-bc00-\
-1db2c83144c6"]
+1db2c83144c6"],
+
+Cell[TextData[{
+ "ChemTools supports a few little graphics aides in the ",
+ Cell[BoxData["Graphics"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "11bb3e33-1d1e-4397-82ce-64d813905d9f"],
+ " context for two and three dimensional molecule viewing, as well as some \
+specialized functions for other cases. Here\[CloseCurlyQuote]s a quick look \
+at what can be done."
+}], "Text",
+ CellChangeTimes->{{3.7410271575917797`*^9, 
+  3.741027238941078*^9}},ExpressionUUID->"c73de092-189c-4a10-ba75-\
+3243789939de"],
+
+Cell["First load the package:", "Text",
+ CellChangeTimes->{{3.74102724021288*^9, 
+  3.741027242548971*^9}},ExpressionUUID->"086bea60-2144-4278-aca2-\
+8a77bfd8c9e3"],
+
+Cell[BoxData[
+ RowBox[{"<<", "ChemTools`Graphics`"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.741027231398823*^9, 3.74102723742918*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"d96e21f0-0d53-4699-862e-581373cb8e6f"],
+
+Cell[TextData[{
+ "This provides two functions ",
+ Cell[BoxData["ChemGraphics"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "13ca7eea-06ff-4412-a708-a37ac4f3faa5"],
+ " and ",
+ Cell[BoxData["ChemGraphics3D"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "985c30c7-75c7-403e-a2db-3bb930ed0631"],
+ ". Both operate on a molecule table structure, e.g. as imported here:"
+}], "Text",
+ CellChangeTimes->{{3.741027245596822*^9, 
+  3.741027280804484*^9}},ExpressionUUID->"a2076044-0ead-46fe-ab8c-\
+a25970d63c6b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"water", "=", 
+  RowBox[{"ImportString", "[", 
+   RowBox[{"\"\<water\>\"", ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<ChemEntity\>\"", ",", " ", "\"\<AtomsBonds\>\""}], "}"}]}], 
+   "]"}]}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.741027282111521*^9, 3.741027350498919*^9}, {
+  3.7410274961979322`*^9, 3.741027501329677*^9}},
+ CellLabel->"In[20]:=",ExpressionUUID->"cf694dac-8975-43aa-bdda-217e21e4ab11"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\<\"O\"\>", ",", 
+     RowBox[{"{", 
+      RowBox[{"0.`", ",", "0.`", ",", "0.`"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"\<\"H\"\>", ",", 
+     RowBox[{"{", 
+      RowBox[{"0.2774`", ",", "0.8929`", ",", "0.2544`"}], "}"}]}], "}"}], 
+   ",", 
+   RowBox[{"{", 
+    RowBox[{"\<\"H\"\>", ",", 
+     RowBox[{"{", 
+      RowBox[{"0.6068`", ",", 
+       RowBox[{"-", "0.2383`"}], ",", 
+       RowBox[{"-", "0.7169`"}]}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "2", ",", "1"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "3", ",", "1"}], "}"}]}], "}"}]], "Output",
+ CellChangeTimes->{{3.741027304546871*^9, 3.7410273508107233`*^9}, {
+  3.741027492994384*^9, 3.741027501846246*^9}},
+ CellLabel->"Out[20]=",ExpressionUUID->"b6051d70-cbb8-4c9d-b01d-c9daf05f9f73"]
+}, Open  ]],
+
+Cell["\<\
+The 2D representation simply projects down onto the xy-plane:\
+\>", "Text",
+ CellChangeTimes->{{3.7410275048345337`*^9, 
+  3.741027517504836*^9}},ExpressionUUID->"30c281ed-bbc6-4d7a-a1a8-\
+287bed047cdb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics", "[", "water", "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.741027520009193*^9, 3.741027523930581*^9}},
+ CellLabel->"In[22]:=",ExpressionUUID->"4e0d77b7-b27a-473f-851e-8dbe7ca41a00"],
+
+Cell[BoxData[
+ GraphicsBox[{{
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.48679738963620284, 0.025}], {{{
+        0.29668514187156514`, -0.9549753539189634}, {0.9549753539189634, 
+        0.29668514187156514`}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{0.14442555260692436, 0.4398795094546603}, \
+{0.592626114840136, 0.48987950945466036}], {{{
+        0.29668514187156514`, -0.9549753539189634}, {0.9549753539189634, 
+        0.29668514187156514`}}, {0.5455251111129982, 
+        0.1890338230231814}}]}}, 
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.339413062589123, 0.025}], {{{
+        0.9307962335192465, 0.36553846810750895`}, {-0.36553846810750895`, 
+        0.9307962335192465}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{0.315924400265188, -0.1490685309545061}, \
+{0.6284263091255631, -0.0990685309545061}], {{{0.9307962335192465, 
+        0.36553846810750895`}, {-0.36553846810750895`, 0.9307962335192465}}, {
+        0.06721497916698341, 0.10689651166693453`}}]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], EdgeForm[{GrayLevel[0], Opacity[
+     0.2]}], DiskBox[{0., 0.}, 0.22799999999999998]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{0.2774, 0.8929}, 0.18]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{0.6068, -0.2383}, 0.18]}}}]], "Output",
+ CellChangeTimes->{3.7410275257580233`*^9, 3.741027575479557*^9},
+ CellLabel->"Out[22]=",ExpressionUUID->"e2329e4b-5158-4819-b602-d64882b16d6e"]
+}, Open  ]],
+
+Cell["We can pick a different axis system for this:", "Text",
+ CellChangeTimes->{{3.741027583535193*^9, 
+  3.741027592710457*^9}},ExpressionUUID->"b7e79a4f-d8a9-45f8-8269-\
+b1247c78fb89"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics", "[", 
+  RowBox[{"water", ",", " ", 
+   RowBox[{"\"\<AxisAlign\>\"", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1", ",", "0", ",", "0"}], "}"}], "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], ",", " ", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "1"}], "}"}], "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}]}]}], "}"}]}]}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.741027520009193*^9, 3.741027523930581*^9}, {
+  3.741027817726778*^9, 3.7410278621308737`*^9}},
+ CellLabel->"In[90]:=",ExpressionUUID->"8d4fcc01-c61e-49f4-80c9-d939a0b1ff51"],
+
+Cell[BoxData[
+ GraphicsBox[{{
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.19596418790006762, 0.025}], {{{
+        0.6758930427509644, -0.7369997250751475}, {0.7369997250751475, 
+        0.6758930427509644}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{0.13245083122999843, 0.11942555260692436}, \
+{0.3128775571416221, 0.16942555260692435}], {{{
+        0.6758930427509644, -0.7369997250751474}, {0.7369997250751474, 
+        0.6758930427509644}}, {
+        0.1493698284601898, -0.050806899798042815`}}]}}, 
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.48900046513686163, 0.025}], \
+{{{-0.7632853128639351, -0.6460615536976371}, {
+        0.6460615536976371, -0.7632853128639351}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{-0.37324687302259923, 0.29092440026518795}, \
+{0.07698205341642034, 0.340924400265188}], {{{-0.7632853128639354, \
+-0.6460615536976367}, {
+        0.6460615536976367, -0.7632853128639354}}, {-0.45403412038681806`, 
+        0.7982053096607181}}]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], EdgeForm[{GrayLevel[0], Opacity[
+     0.2]}], DiskBox[{0., 0.}, 0.22799999999999998]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{0.2544, 0.2774}, 0.18]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{-0.7169, 0.6068}, 0.18]}}}]], "Output",
+ CellChangeTimes->{{3.7410278188744087`*^9, 3.741027862531763*^9}, {
+  3.741031076714514*^9, 3.7410310778808737`*^9}},
+ CellLabel->"Out[90]=",ExpressionUUID->"dadaaeb2-0081-4d0e-82cc-826ffa03f672"]
+}, Open  ]],
+
+Cell["\<\
+This can also be done with the inertial axes, which can help project into the \
+plane:\
+\>", "Text",
+ CellChangeTimes->{{3.741027869467785*^9, 
+  3.741027915841927*^9}},ExpressionUUID->"ffcd0e94-8ecd-48c4-989f-\
+e6f191c130c1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics", "[", 
+  RowBox[{"water", ",", " ", 
+   RowBox[{"\"\<AxisAlign\>\"", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\"\<C\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], ",", " ", 
+      RowBox[{"\"\<A\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}]}]}], "}"}]}]}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7410278943405533`*^9, 3.7410279216580267`*^9}, {
+  3.7410310409349213`*^9, 3.741031097370275*^9}},
+ CellLabel->"In[91]:=",ExpressionUUID->"0861a265-1e92-42dd-8d30-021fda33396d"],
+
+Cell[BoxData[
+ GraphicsBox[{{
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.5044947187534657, 0.025}], \
+{{{-0.7879041576147483, -0.6157978876331047}, {
+        0.6157978876331047, -0.7879041576147483}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{-0.39749348640053883, 0.28566678213044144}, \
+{0.06700123235292699, 0.3356667821304415}], {{{-0.7879041576147483, \
+-0.6157978876331047}, {
+        0.6157978876331047, -0.7879041576147483}}, {-0.519372308766605, 
+        0.8002180806771815}}]}}, 
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.5044942569319065, 0.025}], {{{
+        0.7879017998434713, -0.6158009043541739}, {0.6158009043541739, 
+        0.7879017998434713}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{0.39749193304734387, 0.285668019660155}, \
+{0.8619861899792504, 0.335668019660155}], {{{
+        0.7879017998434713, -0.615800904354174}, {0.615800904354174, 
+        0.7879017998434713}}, {
+        0.27561697103672483`, -0.17888376402793116`}}]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], EdgeForm[{GrayLevel[0], Opacity[
+     0.2]}], DiskBox[{0., 0.}, 0.22799999999999998]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{-0.7634708064964878, 0.5967016487555588}, 0.18]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{0.7634677941009488, 0.596704003146143}, 0.18]}}}]], "Output",
+ CellChangeTimes->{{3.741027903421273*^9, 3.741027924969702*^9}, {
+  3.741031026928679*^9, 3.741031098629879*^9}},
+ CellLabel->"Out[91]=",ExpressionUUID->"d7657073-7c3c-4603-8717-353c59bfd072"]
+}, Open  ]],
+
+Cell["We can check that this is indeed doing what we asked:", "Text",
+ CellChangeTimes->{{3.741031099937559*^9, 
+  3.741031137689114*^9}},ExpressionUUID->"ad074bc9-f527-4c95-8e28-\
+31fc668e1d57"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics", "[", 
+  RowBox[{"water", ",", " ", "\n", "\t", 
+   RowBox[{"\"\<AxisAlign\>\"", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\"\<C\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], ",", " ", 
+      RowBox[{"\"\<A\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}]}]}], "}"}]}], ",", 
+   "\n", "\t", 
+   RowBox[{"\"\<InertialAxes\>\"", "\[Rule]", "True"}], ",", " ", 
+   RowBox[{"Axes", "\[Rule]", "True"}]}], "\n", "\t", 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7410278943405533`*^9, 3.7410279216580267`*^9}, {
+  3.7410310409349213`*^9, 3.741031127986615*^9}},
+ CellLabel->"In[94]:=",ExpressionUUID->"45a2d1db-4ea9-41dc-8dae-5afecc908f10"],
+
+Cell[BoxData[
+ GraphicsBox[{
+   {AbsoluteThickness[2], 
+    Arrowheads[{-0.05, 0.05}, Appearance -> "Projected"], 
+    {Hue[0.1, 0.5, 0.8], 
+     ArrowBox[{{-2.283471810628334, 0.3978018839672266}, {2.2834698023646407`,
+       0.39780188396724125`}}], 
+     TagBox[InsetBox["A", {2.3834698023646412, 0.3978018839672416}],
+      "InsetString"]}, 
+    {Hue[0.4, 0.5, 0.5], 
+     ArrowBox[{{-1.0041318392398431`*^-6, -1.8856689225292533`}, \
+{-1.0041318534367498`*^-6, 2.681272690463721}}], 
+     TagBox[InsetBox["B", {-1.0041318537476121*^-6, 2.7812726904637213}],
+      "InsetString"]}, 
+    {Hue[0, 1, 0.65], 
+     ArrowBox[{{-1.0041318454251358`*^-6, 
+      0.39780188396723337`}, {-1.004131847251457*^-6, 0.3978018839672345}}], 
+     TagBox[InsetBox["C", {-1.0041318472914472*^-6, 0.3978018839672345}],
+      "InsetString"]}}, 
+   PointBox[{-1.0041318463382964`*^-6, 0.3978018839672339}], {
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.5044947187534657, 0.025}], \
+{{{-0.7879041576147483, -0.6157978876331047}, {
+        0.6157978876331047, -0.7879041576147483}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{-0.39749348640053883, 0.28566678213044144}, \
+{0.06700123235292699, 0.3356667821304415}], {{{-0.7879041576147483, \
+-0.6157978876331047}, {
+        0.6157978876331047, -0.7879041576147483}}, {-0.519372308766605, 
+        0.8002180806771815}}]}}, 
+    {EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      GeometricTransformationBox[
+       RectangleBox[{0., -0.025}, {0.5044942569319065, 0.025}], {{{
+        0.7879017998434713, -0.6158009043541739}, {0.6158009043541739, 
+        0.7879017998434713}}, {0., 0.}}]}, 
+     {RGBColor[0.93, 1, 1], 
+      GeometricTransformationBox[
+       RectangleBox[{0.39749193304734387, 0.285668019660155}, \
+{0.8619861899792504, 0.335668019660155}], {{{
+        0.7879017998434713, -0.615800904354174}, {0.615800904354174, 
+        0.7879017998434713}}, {
+        0.27561697103672483`, -0.17888376402793116`}}]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], EdgeForm[{GrayLevel[0], Opacity[
+     0.2]}], DiskBox[{0., 0.}, 0.22799999999999998]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{-0.7634708064964878, 0.5967016487555588}, 0.18]}, 
+    {RGBColor[0.93, 1, 1], EdgeForm[{GrayLevel[0], Opacity[0.2]}], 
+     DiskBox[{0.7634677941009488, 0.596704003146143}, 0.18]}}},
+  Axes->True]], "Output",
+ CellChangeTimes->{{3.7410311231670094`*^9, 3.7410311285847178`*^9}},
+ CellLabel->"Out[94]=",ExpressionUUID->"fc87c526-51a9-4aef-95d1-df4961daeba9"]
+}, Open  ]],
+
+Cell["We can do the same in 3D:", "Text",
+ CellChangeTimes->{{3.7410311646085367`*^9, 
+  3.7410311679367867`*^9}},ExpressionUUID->"ca005a59-5e35-4801-b5e8-\
+504cabc33a6c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics3D", "[", 
+  RowBox[{"water", ",", " ", "\n", "\t", 
+   RowBox[{"\"\<AxisAlign\>\"", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"\"\<C\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], ",", " ", 
+      RowBox[{"\"\<A\>\"", "\[Rule]", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0", ",", " ", "0"}], "}"}]}]}], "}"}]}], ",", 
+   "\n", "\t", 
+   RowBox[{"\"\<InertialAxes\>\"", "\[Rule]", "True"}], ",", " ", 
+   RowBox[{"Axes", "\[Rule]", "True"}]}], "\n", "\t", 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7410278943405533`*^9, 3.7410279216580267`*^9}, {
+  3.7410310409349213`*^9, 3.741031127986615*^9}, {3.74103117971392*^9, 
+  3.7410311802182426`*^9}},
+ CellLabel->"In[95]:=",ExpressionUUID->"a68eb9c9-fbba-4e8e-9679-67f30de445fe"],
+
+Cell[BoxData[
+ Graphics3DBox[{
+   {AbsoluteThickness[2], 
+    Arrowheads[{-0.05, 0.05}, Appearance -> "Projected"], 
+    {Hue[0.1, 0.5, 0.8], 
+     Arrow3DBox[{{-2.283471810628334, 
+      0.3978018839672266, -1.0056792558927578`*^-15}, {2.2834698023646407`, 
+      0.39780188396724125`, 8.206420851218983*^-16}}], 
+     Inset3DBox["\<\"A\"\>", {2.3834698023646412`, 0.3978018839672416, 
+      8.606321155575573*^-16}]}, 
+    {Hue[0.4, 0.5, 0.5], 
+     Arrow3DBox[{{-1.0041318392398431`*^-6, -1.8856689225292533`, 
+      4.385562545458803*^-16}, {-1.0041318534367498`*^-6, 
+      2.681272690463721, -6.235934253167397*^-16}}], 
+     Inset3DBox["\<\"B\"\>", {-1.0041318537476121`*^-6, 
+      2.7812726904637213`, -6.468507771699098*^-16}]}, 
+    {Hue[0, 1, 0.65], 
+     Arrow3DBox[{{-1.0041318454251358`*^-6, 
+      0.39780188396723337`, -2.2834708064964877`}, {-1.004131847251457*^-6, 
+      0.3978018839672345, 2.2834708064964877`}}], 
+     Inset3DBox["\<\"C\"\>", {-1.0041318472914472`*^-6, 0.3978018839672345, 
+      2.383470806496488}]}}, 
+   Point3DBox[{-1.0041318463382964`*^-6, 
+    0.3978018839672339, -9.251858538542972*^-17}], {
+    {EdgeForm[None], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      CylinderBox[{{0., 0., 0.}, {-0.39749348640053883`, 
+       0.31066678213044147`, -2.312106328023349*^-16}}, 0.05]}, 
+     {RGBColor[0.93, 1, 1], 
+      CylinderBox[{{-0.39749348640053883`, 
+       0.31066678213044147`, -2.312106328023349*^-16}, {-0.7634708064964878, 
+       0.5967016487555588, -4.440892098500626*^-16}}, 0.05]}}, 
+    {EdgeForm[None], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      CylinderBox[{{0., 0., 0.}, {0.39749193304734387`, 0.310668019660155, 
+       8.670399057728383*^-17}}, 0.05]}, 
+     {RGBColor[0.93, 1, 1], 
+      CylinderBox[{{0.39749193304734387`, 0.310668019660155, 
+       8.670399057728383*^-17}, {0.7634677941009488, 0.596704003146143, 
+       1.6653345369377348`*^-16}}, 0.05]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], 
+     SphereBox[{0., 0., 0.}, 0.22799999999999998`]}, 
+    {RGBColor[0.93, 1, 1], 
+     SphereBox[{-0.7634708064964878, 
+      0.5967016487555588, -4.440892098500626*^-16}, 0.18]}, 
+    {RGBColor[0.93, 1, 1], 
+     SphereBox[{0.7634677941009488, 0.596704003146143, 
+      1.6653345369377348`*^-16}, 0.18]}}},
+  Axes->True]], "Output",
+ CellChangeTimes->{3.74103118061176*^9},
+ CellLabel->"Out[95]=",ExpressionUUID->"0c3d6ce1-3cb1-4eb0-98b4-3e2a16c1a247"]
+}, Open  ]],
+
+Cell["\<\
+Support also exists for various styling options, allowing us to make a \
+classic tube-style display:\
+\>", "Text",
+ CellChangeTimes->{{3.741031152114146*^9, 
+  3.7410312013843307`*^9}},ExpressionUUID->"528b8889-1474-4f31-9021-\
+08bd8ffbe0e6"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ChemGraphics3D", "[", 
+  RowBox[{"water", ",", " ", 
+   RowBox[{"\"\<AtomicRadius\>\"", "\[Rule]", ".05"}]}], 
+  "]"}]], "MathematicaLanguageCode",
+ CellChangeTimes->{{3.7410278943405533`*^9, 3.7410279216580267`*^9}, {
+  3.7410310409349213`*^9, 3.741031127986615*^9}, {3.74103117971392*^9, 
+  3.7410311802182426`*^9}, {3.741031220035262*^9, 
+  3.741031269335959*^9}},ExpressionUUID->"34ca3fee-6c1d-4cfc-8a64-\
+790d6946520e"],
+
+Cell[BoxData[
+ Graphics3DBox[{{
+    {EdgeForm[None], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      CylinderBox[{{0., 0., 0.}, {0.14442555260692436`, 0.46487950945466033`, 
+       0.13245083122999843`}}, 0.05]}, 
+     {RGBColor[0.93, 1, 1], 
+      CylinderBox[{{0.14442555260692436`, 0.46487950945466033`, 
+       0.13245083122999843`}, {0.2774, 0.8929, 0.2544}}, 0.05]}}, 
+    {EdgeForm[None], 
+     {RGBColor[0.800498, 0.201504, 0.192061], 
+      CylinderBox[{{0., 0., 0.}, {
+       0.315924400265188, -0.1240685309545061, -0.37324687302259923`}}, 
+       0.05]}, 
+     {RGBColor[0.93, 1, 1], 
+      CylinderBox[{{
+       0.315924400265188, -0.1240685309545061, -0.37324687302259923`}, {
+       0.6068, -0.2383, -0.7169}}, 0.05]}}}, {
+    {RGBColor[0.800498, 0.201504, 0.192061], SphereBox[{0., 0., 0.}, 0.05]}, 
+    {RGBColor[0.93, 1, 1], SphereBox[{0.2774, 0.8929, 0.2544}, 0.05]}, 
+    {RGBColor[0.93, 1, 1], 
+     SphereBox[{0.6068, -0.2383, -0.7169}, 0.05]}}}]], "Output",
+ CellChangeTimes->{{3.74103122695852*^9, 3.7410312566445713`*^9}},
+ CellLabel->
+  "Out[104]=",ExpressionUUID->"204c2990-ba8b-4108-96d8-1f0e08da15b1"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Support for a ",
+ Cell[BoxData["\"\<MoleculeTheme\>\""], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "53e1c048-0f14-484d-94ee-d068aee2168d"],
+ " setting like ",
+ Cell[BoxData["PlotTheme"], "InlineInput",
+  FormatType->"StandardForm",ExpressionUUID->
+  "b9c49e92-00be-4f61-bd94-af43370d4a74"],
+ " is set to happen at some point."
+}], "Text",
+ CellChangeTimes->{{3.741031270983615*^9, 
+  3.741031297272789*^9}},ExpressionUUID->"fb3933d4-1b03-46be-a961-\
+71dd1d89bc0a"]
 },
 WindowSize->{808, 755},
-WindowMargins->{{82, Automatic}, {Automatic, 45}},
+WindowMargins->{{222, Automatic}, {13, Automatic}},
+WindowStatusArea->None,
 FrontEndVersion->"11.3 for Mac OS X x86 (32-bit, 64-bit Kernel) (March 5, \
 2018)",
 StyleDefinitions->Notebook[{
@@ -83,7 +574,46 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[558, 20, 735, 13, 154, "Metadata",ExpressionUUID->"bc92d9f2-b26b-47e4-bc00-1db2c83144c6"]
+Cell[558, 20, 735, 13, 154, "Metadata",ExpressionUUID->"bc92d9f2-b26b-47e4-bc00-1db2c83144c6"],
+Cell[1296, 35, 522, 11, 58, "Text",ExpressionUUID->"c73de092-189c-4a10-ba75-3243789939de"],
+Cell[1821, 48, 164, 3, 35, "Text",ExpressionUUID->"086bea60-2144-4278-aca2-8a77bfd8c9e3"],
+Cell[1988, 53, 225, 3, 36, "MathematicaLanguageCode",ExpressionUUID->"d96e21f0-0d53-4699-862e-581373cb8e6f"],
+Cell[2216, 58, 540, 13, 58, "Text",ExpressionUUID->"a2076044-0ead-46fe-ab8c-a25970d63c6b"],
+Cell[CellGroupData[{
+Cell[2781, 75, 441, 9, 36, "MathematicaLanguageCode",ExpressionUUID->"cf694dac-8975-43aa-bdda-217e21e4ab11"],
+Cell[3225, 86, 869, 24, 56, "Output",ExpressionUUID->"b6051d70-cbb8-4c9d-b01d-c9daf05f9f73"]
+}, Open  ]],
+Cell[4109, 113, 213, 5, 35, "Text",ExpressionUUID->"30c281ed-bbc6-4d7a-a1a8-287bed047cdb"],
+Cell[CellGroupData[{
+Cell[4347, 122, 232, 3, 36, "MathematicaLanguageCode",ExpressionUUID->"4e0d77b7-b27a-473f-851e-8dbe7ca41a00"],
+Cell[4582, 127, 1837, 34, 449, "Output",ExpressionUUID->"e2329e4b-5158-4819-b602-d64882b16d6e"]
+}, Open  ]],
+Cell[6434, 164, 187, 3, 35, "Text",ExpressionUUID->"b7e79a4f-d8a9-45f8-8269-b1247c78fb89"],
+Cell[CellGroupData[{
+Cell[6646, 171, 770, 19, 36, "MathematicaLanguageCode",ExpressionUUID->"8d4fcc01-c61e-49f4-80c9-d939a0b1ff51"],
+Cell[7419, 192, 1883, 36, 294, "Output",ExpressionUUID->"dadaaeb2-0081-4d0e-82cc-826ffa03f672"]
+}, Open  ]],
+Cell[9317, 231, 236, 6, 35, "Text",ExpressionUUID->"ffcd0e94-8ecd-48c4-989f-e6f191c130c1"],
+Cell[CellGroupData[{
+Cell[9578, 241, 646, 15, 36, "MathematicaLanguageCode",ExpressionUUID->"0861a265-1e92-42dd-8d30-021fda33396d"],
+Cell[10227, 258, 1917, 36, 215, "Output",ExpressionUUID->"d7657073-7c3c-4603-8717-353c59bfd072"]
+}, Open  ]],
+Cell[12159, 297, 195, 3, 35, "Text",ExpressionUUID->"ad074bc9-f527-4c95-8e28-31fc668e1d57"],
+Cell[CellGroupData[{
+Cell[12379, 304, 799, 18, 94, "MathematicaLanguageCode",ExpressionUUID->"45a2d1db-4ea9-41dc-8dae-5afecc908f10"],
+Cell[13181, 324, 2749, 54, 376, "Output",ExpressionUUID->"fc87c526-51a9-4aef-95d1-df4961daeba9"]
+}, Open  ]],
+Cell[15945, 381, 171, 3, 35, "Text",ExpressionUUID->"ca005a59-5e35-4801-b5e8-504cabc33a6c"],
+Cell[CellGroupData[{
+Cell[16141, 388, 851, 19, 94, "MathematicaLanguageCode",ExpressionUUID->"a68eb9c9-fbba-4e8e-9679-67f30de445fe"],
+Cell[16995, 409, 2442, 50, 411, "Output",ExpressionUUID->"0c3d6ce1-3cb1-4eb0-98b4-3e2a16c1a247"]
+}, Open  ]],
+Cell[19452, 462, 252, 6, 35, "Text",ExpressionUUID->"528b8889-1474-4f31-9021-08bd8ffbe0e6"],
+Cell[CellGroupData[{
+Cell[19729, 472, 448, 9, 36, "MathematicaLanguageCode",ExpressionUUID->"34ca3fee-6c1d-4cfc-8a64-790d6946520e"],
+Cell[20180, 483, 1136, 24, 449, "Output",ExpressionUUID->"204c2990-ba8b-4108-96d8-1f0e08da15b1"]
+}, Open  ]],
+Cell[21331, 510, 503, 13, 35, "Text",ExpressionUUID->"fb3933d4-1b03-46be-a961-71dd1d89bc0a"]
 }
 ]
 *)
